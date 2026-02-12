@@ -1,0 +1,23 @@
+apiversion: argoproj.io/v1aplha1
+kind: Application
+metadata:
+  name: myapp-argocd-application
+  namespace: argocd
+spec:
+  project: default  
+  source:
+    repoURL: 
+    targetrevision: HEAD
+    path: dev
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: myapp
+
+  syncPolicy:
+    syncOptions:
+    - CreateNameSpace: true    
+
+    automated:
+      selfHeal: true
+      prune: true
